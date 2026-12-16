@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 - **Type**: Fabric Minecraft Mod (Kotlin, JVM)
-- **Minecraft Version**: 26.3
+- **Minecraft Version**: 26.4 (Java 25)
 - **Build System**: Gradle (kts)
 
 ## Codebase Architecture
-* Minecraft's **compiled** jars are in `~/.gradle/caches/fabric-loom/26.3/`. There is no readable sources jar: `./gradlew genSources` fills Loom's content-addressed cache, which is not greppable. Use the **jdx** and **Vineflower** recipes in `docs/minecraft-internals.md`.
+* Minecraft's **compiled** jars are in `~/.gradle/caches/fabric-loom/26.4/`. There is no readable sources jar: `./gradlew genSources` fills Loom's content-addressed cache, which is not greppable. Use the **jdx** and **Vineflower** recipes in `docs/minecraft-internals.md`.
 - **Registration**: All items are registered in `src/main/kotlin/ir/mmd/mcdev/moretools/Items.kt`. Use `ItemIds.kt` for managing ResourceKeys.
 - **Materials**: Custom tool and armor material properties are defined in `ToolMaterials.kt` and `ArmorMaterials.kt`.
 - **Lapis enchantments**: Four data-driven enchantments (`data/more-tools/enchantment/lapis_*.json`) whose custom effects live in `effects/`: `LapisConfig.kt` (all probabilities + magnitude bounds — the only balancing file), `LapisValueEffect.kt` / `LapisEntityEffect.kt` (vanilla-dispatched effect types), `LapisLoot.kt` (Fabric `MODIFY_DROPS` handler for the two drop bonuses). All Lapis items ship pre-enchanted via `Items.lapisMagic()` (delayed component, see `docs/minecraft-internals.md`).
