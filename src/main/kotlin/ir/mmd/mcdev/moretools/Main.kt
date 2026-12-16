@@ -11,6 +11,7 @@ import ir.mmd.mcdev.moretools.Items as MyItems
 class Main : ModInitializer {
 	override fun onInitialize() {
 		MyItems.init()
+		EntityTypes.init()
 		Effects.register()
 		GlassArmorInvisibility.register()
 		LapisLoot.register()
@@ -35,7 +36,8 @@ class Main : ModInitializer {
 				MyItems.AMETHYST_SPEAR,
 				MyItems.EMERALD_SPEAR,
 				MyItems.OBSIDIAN_SPEAR,
-				MyItems.QUARTZ_SPEAR
+				MyItems.QUARTZ_SPEAR,
+				MyItems.CACTUS_SPEAR
 			)
 			
 			insertAfter(

@@ -65,6 +65,7 @@ object ItemIds {
 	@JvmStatic val OBSIDIAN_WOLF_ARMOR     = create("obsidian_wolf_armor")
 	@JvmStatic val QUARTZ_SWORD            = create("quartz_sword")
 	@JvmStatic val QUARTZ_SPEAR            = create("quartz_spear")
+	@JvmStatic val CACTUS_SPEAR            = create("cactus_spear")
 	@JvmStatic val QUARTZ_PICKAXE          = create("quartz_pickaxe")
 	@JvmStatic val QUARTZ_AXE              = create("quartz_axe")
 	@JvmStatic val QUARTZ_SHOVEL           = create("quartz_shovel")

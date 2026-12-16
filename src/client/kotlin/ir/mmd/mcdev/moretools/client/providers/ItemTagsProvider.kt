@@ -29,6 +29,7 @@ class ItemTagsProvider(output: FabricPackOutput, registryLookupFuture: Completab
 		builder(MyItemTags.EMERALD_TOOL_MATERIALS).add(ItemIds.EMERALD)
 		builder(MyItemTags.OBSIDIAN_TOOL_MATERIALS).add(BlockItemIds.OBSIDIAN.item())
 		builder(MyItemTags.QUARTZ_TOOL_MATERIALS).add(ItemIds.QUARTZ)
+		builder(MyItemTags.CACTUS_TOOL_MATERIALS).add(BlockItemIds.CACTUS.item())
 		builder(MyItemTags.GLASS_TOOL_MATERIALS).add(BlockItemIds.GLASS.item())
 		
 		//@formatter:off
@@ -74,6 +75,7 @@ class ItemTagsProvider(output: FabricPackOutput, registryLookupFuture: Completab
 		builder(ItemTags.FOOT_ARMOR ).add(MyItemIds.OBSIDIAN_BOOTS)
 		builder(ItemTags.SWORDS     ).add(MyItemIds.QUARTZ_SWORD)
 		builder(ItemTags.SPEARS     ).add(MyItemIds.QUARTZ_SPEAR)
+		builder(ItemTags.SPEARS     ).add(MyItemIds.CACTUS_SPEAR)
 		builder(ItemTags.PICKAXES   ).add(MyItemIds.QUARTZ_PICKAXE)
 		builder(ItemTags.AXES       ).add(MyItemIds.QUARTZ_AXE)
 		builder(ItemTags.SHOVELS    ).add(MyItemIds.QUARTZ_SHOVEL)

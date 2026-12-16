@@ -279,6 +279,18 @@ and until then you have no protection at all.
 | Lapis (1.5 / **~1.43 per sec**) | Lowest spear damage, fastest attack cycle in the mod | ✅ cheapest spear, fastest attack cycle, built-in lapis magic. ❌ **unenchantable**, weak per hit, 50 durability. |
 | Quartz (1 / ~0.95 per sec) | Hits like a gold spear, diamond-like handling | ✅ diamond-tier handling. ❌ 1 damage — a utility piece rather than a weapon. |
 
+**Cactus spear (one-shot javelin).** A single-use spear crafted like a vanilla spear with a cactus as
+the head (cactus top-right, two sticks diagonally).
+
+- Left click: the normal spear jab. It deals **50** damage, gives **Poison II for 5 seconds**, and the
+  spear breaks (durability 1).
+- Hold right click: charges like a trident (no sneaking needed). Release to throw. The spear leaves your
+  hand right away. The thrown spear deals the same 50 damage + Poison II, then shatters on whatever it
+  hits (mob, block or ground) and can never be picked up.
+- No charge/lunge attack, cannot be enchanted (anvil books do nothing), cannot be repaired.
+
+✅ Kills almost anything in one hit, melee or thrown. ❌ One use only, and a miss wastes it.
+
 **Pickaxes / axes / shovels / hoes:**
 
 - **Pickaxes**: lapis (damage 2.5, speed 3.0, stone mining power) → digs between wood and stone speed

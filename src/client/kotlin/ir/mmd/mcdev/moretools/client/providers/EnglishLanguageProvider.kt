@@ -1,5 +1,6 @@
 package ir.mmd.mcdev.moretools.client.providers
 
+import ir.mmd.mcdev.moretools.EntityTypes
 import ir.mmd.mcdev.moretools.Items
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider
@@ -73,6 +74,8 @@ class EnglishLanguageProvider(packOutput: FabricPackOutput, registryLookup: Comp
 		translationBuilder.add(Items.OBSIDIAN_WOLF_ARMOR,     "Obsidian Wolf Armor")
 		translationBuilder.add(Items.QUARTZ_SWORD,            "Quartz Sword")
 		translationBuilder.add(Items.QUARTZ_SPEAR,            "Quartz Spear")
+		translationBuilder.add(Items.CACTUS_SPEAR,            "Cactus Spear")
+		translationBuilder.add(EntityTypes.CACTUS_SPEAR,      "Cactus Spear")
 		translationBuilder.add(Items.QUARTZ_PICKAXE,          "Quartz Pickaxe")
 		translationBuilder.add(Items.QUARTZ_AXE,              "Quartz Axe")
 		translationBuilder.add(Items.QUARTZ_SHOVEL,           "Quartz Shovel")
