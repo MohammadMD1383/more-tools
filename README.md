@@ -26,8 +26,8 @@ Several items do things vanilla has no equivalent for:
 Crafting recipes are included and appear in the crafting table. Each tier repairs at an anvil with its
 own material. New items are in the Combat and Tools & Utilities creative tabs.
 
-**Requirements:** Minecraft 26.3, Fabric Loader 0.19.5 or newer, Fabric API 0.161.0+26.3, and Fabric
-Language Kotlin. This version does not work on Minecraft 26.2 or earlier.
+**Requirements:** Minecraft 26.4, Java 25, Fabric Loader 0.20.1 or newer, Fabric API 0.169.4+26.4, and Fabric
+Language Kotlin 1.14.4 or newer. This version does not work on Minecraft 26.3 or earlier.
 
 The tables below are the full reference.
 

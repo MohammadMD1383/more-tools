@@ -10,6 +10,7 @@ import ir.mmd.mcdev.moretools.Items as MyItems
 
 class Main : ModInitializer {
 	override fun onInitialize() {
+		MyItems.init()
 		Effects.register()
 		GlassArmorInvisibility.register()
 		LapisLoot.register()

@@ -11,10 +11,10 @@ For vanilla *stat values* see `minecraft-vanilla-materials.md`.
 **jdx — fastest, no scratch space.** It reads the loom jars directly:
 
 ```bash
-MC=~/.gradle/caches/fabric-loom/26.3/minecraft-common.jar
+MC=~/.gradle/caches/fabric-loom/26.4/minecraft-common.jar
 jdx members 'net.minecraft.world.entity.LivingEntity' --jars $MC --no-jdk --grep='Visibility'
 jdx body   'net.minecraft.world.entity.LivingEntity#getVisibilityPercent' --jars $MC --no-jdk --engine=javap
-jdx diff   ~/.gradle/caches/fabric-loom/26.2/minecraft-common.jar $MC --severity breaking
+jdx diff   ~/.gradle/caches/fabric-loom/26.3/minecraft-common.jar $MC --severity breaking
 ```
 
 `jdx diff` between the old and new version jars is the single most useful command when bumping a
@@ -36,7 +36,7 @@ genSources` populates Loom's *content-addressed* decompile cache
 
 ```bash
 VF=$(echo ~/.gradle/caches/modules-2/files-2.1/org.vineflower/vineflower/*/*/vineflower-*.jar)
-java -jar $VF -dgs=1 ~/.gradle/caches/fabric-loom/26.3/minecraft-common.jar /tmp/mc263/
+java -jar $VF -dgs=1 ~/.gradle/caches/fabric-loom/26.4/minecraft-common.jar /tmp/mc264/
 ```
 
 ~5000 classes in ~90 s, as normal Mojang-named Java. Vineflower's first positional arg is the
@@ -84,6 +84,29 @@ grep -rn '"condition"' src/main/resources/data/     # and any other key a codec 
 and diff the mod's files against the vanilla file using the same construct
 (`data/minecraft/enchantment/*.json` inside `minecraft-common.jar`). Vanilla ships 43 of them and they
 are the ground truth for the current format.
+
+## 26.3 → 26.4 API changes that touched this mod
+
+`jdx diff` reports 2122 breaking findings in `minecraft-common.jar` (910 in `minecraft-client-only.jar`);
+none of them reach this mod's sources, and the port compiled unchanged. What did matter:
+
+- **Toolchain:** Java 25 (Mojang's `javaVersion` for 26.4), Loom 1.20.x, Gradle 9.9, Kotlin 2.5.0 /
+  Fabric Language Kotlin 1.14.4, Fabric API 0.169.x. `fabric.mod.json` now declares `"java": ">=25"`.
+- **Item registration must be triggered from the common entrypoint.** `Items` is a Kotlin `object`, so its
+  registrations run only when something first touches it. That used to happen only in `MainClient`, so a
+  **dedicated server** froze the item registry without any of the mod's items: every tag naming them
+  failed, which cascades into vanilla `enchantable/*` tags and then "Failed to parse minecraft:aqua_affinity"
+  for every vanilla enchantment. The same happens on 26.3 with `runServer`; single-player is unaffected
+  because the client entrypoint runs before the registries freeze. `Main.onInitialize` now calls
+  `Items.init()` first. Check with `./gradlew runServer` (`eula=true` in `run/eula.txt`): zero
+  "Couldn't load tag" lines.
+- Vanilla `ToolMaterial` now builds its `TOOL` component with `delayedComponent` (tags resolved at
+  registry load) instead of `acquireBootstrapRegistrationLookup` (removed). Fabric's `modifyComponent`
+  still receives the vanilla value, so `quartzMiningEfficiency()` compiles and loads unchanged.
+- Fabric `EnchantmentEvents.ModifyWithLookup#modify` and `BlockTransformerEvents.Modify#modify` now take a
+  `HolderGetter.Provider` instead of `RegistryOps.RegistryInfoLookup`. Unused here (only `ALLOW_ENCHANTING`).
+- Tool/armor material numbers (`ToolMaterial`, `ArmorMaterials`, `ArmorType`) are unchanged: compared with
+  `jdx source <type> --engine vineflower` on both jars.
 
 ## 26.2 → 26.3 API changes that touched this mod
 

@@ -10,6 +10,11 @@ import net.minecraft.world.item.equipment.ArmorType
 import ir.mmd.mcdev.moretools.ArmorMaterials as MyArmorMaterials
 
 object Items {
+	/** Forces this object's initializer (all item registrations) to run during mod init. Nothing else
+	 * on a dedicated server touches Items before the registries freeze, so without this call the
+	 * server starts with none of the mod's items. */
+	fun init() = Unit
+	
 	private fun register(id: ResourceKey<Item>, properties: Properties) = Item(properties.setId(id)).also { Registry.register(BuiltInRegistries.ITEM, id, it) }
 	
 	//@formatter:off
