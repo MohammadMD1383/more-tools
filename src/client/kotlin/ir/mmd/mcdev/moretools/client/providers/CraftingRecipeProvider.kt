@@ -298,6 +298,9 @@ class CraftingRecipeProvider(
 			boots = MyItems.GLASS_BOOTS
 		)
 		
+		// Same shape as the vanilla spears ("  X", " S ", "S  "), with a cactus as the head.
+		craftingRecipe(RecipeCategory.COMBAT, Items.CACTUS, MyItems.CACTUS_SPEAR, listOf("  X", " S ", "S  "), output)
+		
 		allCraftingRecipe(Items.LEATHER, output, wolf = MyItems.LEATHER_WOLF_ARMOR)
 		allCraftingRecipe(Items.COPPER_INGOT, output, wolf = MyItems.COPPER_WOLF_ARMOR)
 		allCraftingRecipe(Items.IRON_INGOT, output, wolf = MyItems.IRON_WOLF_ARMOR)

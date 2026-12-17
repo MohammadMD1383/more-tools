@@ -38,6 +38,17 @@ fabricApi {
 	configureDataGeneration {
 		client = true
 	}
+	
+	// src/gametest: server game tests (./gradlew runGameTest, also part of check/build) and a
+	// client game test that plays the cactus spear in a real world and takes screenshots
+	// (./gradlew runClientGameTest, needs a display, e.g. xvfb-run).
+	configureTests {
+		createSourceSet = true
+		modId = "more-tools-test"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
 }
 
 repositories {

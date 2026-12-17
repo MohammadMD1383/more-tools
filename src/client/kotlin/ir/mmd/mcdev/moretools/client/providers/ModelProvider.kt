@@ -5,7 +5,14 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
 import net.minecraft.client.data.models.BlockModelGenerators
 import net.minecraft.client.data.models.ItemModelGenerators
+import net.minecraft.client.data.models.model.ItemModelUtils
+import net.minecraft.client.data.models.model.ModelLocationUtils
 import net.minecraft.client.data.models.model.ModelTemplates
+import net.minecraft.client.data.models.model.TextureMapping
+import net.minecraft.client.renderer.item.ClientItem
+import net.minecraft.client.renderer.item.properties.select.DisplayContext
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemDisplayContext
 
 class ModelProvider(output: FabricPackOutput) : FabricModelProvider(output) {
 	override fun generateBlockStateModels(blockModelGenerators: BlockModelGenerators) {
@@ -17,6 +24,7 @@ class ModelProvider(output: FabricPackOutput) : FabricModelProvider(output) {
 		itemModelGenerators.generateSpear(Items.EMERALD_SPEAR)
 		itemModelGenerators.generateSpear(Items.OBSIDIAN_SPEAR)
 		itemModelGenerators.generateSpear(Items.QUARTZ_SPEAR)
+		itemModelGenerators.generateThrowableSpear(Items.CACTUS_SPEAR)
 
 		//@formatter:off
 		itemModelGenerators.generateFlatItem(Items.LAPIS_SWORD,             ModelTemplates.FLAT_HANDHELD_ITEM)
@@ -92,4 +100,29 @@ class ModelProvider(output: FabricPackOutput) : FabricModelProvider(output) {
 		itemModelGenerators.generateFlatItem(Items.NETHERITE_WOLF_ARMOR,    ModelTemplates.FLAT_ITEM)
 		//@formatter:on
 	}
+}
+
+/**
+ * Vanilla [ItemModelGenerators.generateSpear] (flat icon in GUI/ground/frames, the long "_in_hand"
+ * spear model in hands) plus a "_throwing" model while the item is being used, i.e. while a throw is
+ * charging. "_throwing" (a hand-written model next to the textures) only changes the third-person
+ * transforms: the trident-throw arm pose raises the arm 180 degrees, which would otherwise point the
+ * spear backwards and down behind the player (vanilla's trident does the same flip in trident_throwing).
+ */
+private fun ItemModelGenerators.generateThrowableSpear(item: Item) {
+	val flatModel = ItemModelUtils.plainModel(createFlatItemModel(item, ModelTemplates.FLAT_ITEM))
+	val inHandModel = ItemModelUtils.plainModel(
+		ModelTemplates.SPEAR_IN_HAND.create(item, TextureMapping.layer0(TextureMapping.getItemTexture(item, "_in_hand")), modelOutput)
+	)
+	val throwingModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_throwing"))
+	val handModel = ItemModelUtils.conditional(ItemModelUtils.isUsingItem(), throwingModel, inHandModel)
+	itemModelOutput.accept(
+		item,
+		ItemModelUtils.select(
+			DisplayContext(),
+			handModel,
+			ItemModelUtils.`when`(listOf(ItemDisplayContext.GUI, ItemDisplayContext.GROUND, ItemDisplayContext.FIXED, ItemDisplayContext.ON_SHELF), flatModel)
+		),
+		ClientItem.Properties(true, false, 1.95f)
+	)
 }

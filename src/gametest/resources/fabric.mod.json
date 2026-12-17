@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "more-tools-test",
+	"version": "1.0.0",
+	"name": "More Tools game tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"ir.mmd.mcdev.moretools.test.CactusSpearGameTests"
+		],
+		"fabric-client-gametest": [
+			"ir.mmd.mcdev.moretools.test.client.CactusSpearClientGameTest"
+		]
+	},
+	"depends": {
+		"more-tools": "*",
+		"fabric-gametest-api-v1": "*",
+		"fabric-client-gametest-api-v1": "*"
+	}
+}

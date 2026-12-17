@@ -1,6 +1,7 @@
 package ir.mmd.mcdev.moretools
 
 import net.minecraft.core.Holder
+import net.minecraft.core.component.DataComponentType
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
@@ -39,7 +40,10 @@ fun Properties.addAttributeModifier(
 	modifiers?.withModifierAdded(attribute, modifier, slot)
 }
 
-fun Properties.nonEnchantable() = modifyComponent(DataComponents.ENCHANTABLE) { _, _, _ -> null }
+fun Properties.nonEnchantable() = withoutComponent(DataComponents.ENCHANTABLE)
+
+/** Drops a component an earlier helper (e.g. [Properties.spear]) set. */
+fun <T : Any> Properties.withoutComponent(type: DataComponentType<T>) = modifyComponent(type) { _, _, _ -> null }
 
 fun Properties.amethystKnockback() = addAttributeModifier(
 	Attributes.ATTACK_KNOCKBACK,
