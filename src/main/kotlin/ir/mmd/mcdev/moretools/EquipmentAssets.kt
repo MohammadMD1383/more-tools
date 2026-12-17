@@ -13,5 +13,6 @@ object EquipmentAssets {
 	@JvmStatic val OBSIDIAN = create("obsidian")
 	@JvmStatic val QUARTZ   = create("quartz")
 	@JvmStatic val GLASS    = create("glass")
+	@JvmStatic val CHAINMAIL = create("chainmail")
 	//@formatter:on
 }

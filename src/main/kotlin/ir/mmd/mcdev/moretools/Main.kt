@@ -79,6 +79,7 @@ class Main : ModInitializer {
 			
 			insertAfter(
 				Items.GOLDEN_HORSE_ARMOR,
+				MyItems.CHAINMAIL_HORSE_ARMOR,
 				MyItems.LAPIS_HORSE_ARMOR,
 				MyItems.AMETHYST_HORSE_ARMOR,
 				MyItems.EMERALD_HORSE_ARMOR,
@@ -88,6 +89,7 @@ class Main : ModInitializer {
 			
 			insertAfter(
 				Items.GOLDEN_NAUTILUS_ARMOR,
+				MyItems.CHAINMAIL_NAUTILUS_ARMOR,
 				MyItems.LAPIS_NAUTILUS_ARMOR,
 				MyItems.AMETHYST_NAUTILUS_ARMOR,
 				MyItems.EMERALD_NAUTILUS_ARMOR,
@@ -99,6 +101,7 @@ class Main : ModInitializer {
 				Items.WOLF_ARMOR,
 				MyItems.LEATHER_WOLF_ARMOR,
 				MyItems.COPPER_WOLF_ARMOR,
+				MyItems.CHAINMAIL_WOLF_ARMOR,
 				MyItems.IRON_WOLF_ARMOR,
 				MyItems.GOLD_WOLF_ARMOR,
 				MyItems.LAPIS_WOLF_ARMOR,

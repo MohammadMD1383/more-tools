@@ -1,0 +1,19 @@
+{
+	"layers": {
+		"horse_body": [
+			{
+				"texture": "more-tools:chainmail_open_mesh_preview"
+			}
+		],
+		"nautilus_body": [
+			{
+				"texture": "more-tools:chainmail_open_mesh_preview"
+			}
+		],
+		"wolf_body": [
+			{
+				"texture": "more-tools:chainmail_open_mesh_preview"
+			}
+		]
+	}
+}

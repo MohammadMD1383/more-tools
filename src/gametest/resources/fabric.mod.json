@@ -9,7 +9,8 @@
 			"ir.mmd.mcdev.moretools.test.CactusSpearGameTests"
 		],
 		"fabric-client-gametest": [
-			"ir.mmd.mcdev.moretools.test.client.CactusSpearClientGameTest"
+			"ir.mmd.mcdev.moretools.test.client.CactusSpearClientGameTest",
+			"ir.mmd.mcdev.moretools.test.client.ChainmailMobArmorClientGameTest"
 		]
 	},
 	"depends": {

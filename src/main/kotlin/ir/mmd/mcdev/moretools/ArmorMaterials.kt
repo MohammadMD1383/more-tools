@@ -1,6 +1,7 @@
 package ir.mmd.mcdev.moretools
 
 import net.minecraft.sounds.SoundEvents
+import net.minecraft.tags.ItemTags as VanillaItemTags
 import net.minecraft.world.item.equipment.ArmorMaterial
 import net.minecraft.world.item.equipment.ArmorMaterials.makeDefense
 
@@ -13,4 +14,8 @@ object ArmorMaterials {
 	@JvmStatic val QUARTZ   = ArmorMaterial(29, makeDefense(1, 3, 5, 2,  7), 10, SoundEvents.ARMOR_EQUIP_DIAMOND,   0f, 0.00f, ItemTags.QUARTZ_TOOL_MATERIALS,   EquipmentAssets.QUARTZ)
 	@JvmStatic val GLASS    = ArmorMaterial( 1, makeDefense(0, 0, 0, 0,  0),  1, SoundEvents.ARMOR_EQUIP_LEATHER,   0f, 0.00f, ItemTags.GLASS_TOOL_MATERIALS,    EquipmentAssets.GLASS)
 	//@formatter:on
+	
+	/** Vanilla chainmail's stats, but with this mod's own equipment asset: vanilla's "minecraft:chainmail"
+	 * asset only has humanoid layers, so horse/nautilus/wolf armor needs body layers of its own. */
+	@JvmStatic val CHAINMAIL = ArmorMaterial(15, makeDefense(1, 4, 5, 2, 4), 12, SoundEvents.ARMOR_EQUIP_CHAIN, 0f, 0.00f, VanillaItemTags.REPAIRS_CHAIN_ARMOR, EquipmentAssets.CHAINMAIL)
 }
