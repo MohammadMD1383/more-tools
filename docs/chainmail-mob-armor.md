@@ -15,8 +15,10 @@ Status: phase 1 (textures + items, no recipes yet).
   Nautilus armor = `NautilusArmorModel` (two stacked shell boxes, 128x128).
 - Chainmail textures are generated from the vanilla iron templates: metal areas become the vanilla chainmail 1px checker
   using GLOBAL texture parity (local face parity breaks at seams), straps/leather keep their pixels, cube edges get a light rim.
-  The holes are backed with dark steel instead of being transparent; an open-mesh (transparent) variant is kept in
-  `src/gametest/resources` only for comparison screenshots.
+  Since Mohammad's feedback the holes between the links are real alpha=0 pixels, exactly like vanilla
+  `humanoid/chainmail.png` (checker of ~148/164 gray link pixels with transparent holes). The earlier dark-steel-backed
+  variant is kept in `src/gametest/resources` (chainmail_open_mesh_preview, name kept) only for comparison screenshots.
+  Item icons stay opaque inside the outline, like vanilla chainmail item icons.
 
 ## Gotchas
 - `/tp ... facing x y z` aims from the feet, not the eyes; the client test computes yaw/pitch itself.
