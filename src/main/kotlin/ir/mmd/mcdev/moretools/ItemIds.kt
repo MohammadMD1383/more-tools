@@ -83,5 +83,8 @@ object ItemIds {
 	@JvmStatic val GOLD_WOLF_ARMOR         = create("gold_wolf_armor")
 	@JvmStatic val DIAMOND_WOLF_ARMOR      = create("diamond_wolf_armor")
 	@JvmStatic val NETHERITE_WOLF_ARMOR    = create("netherite_wolf_armor")
+	@JvmStatic val CHAINMAIL_HORSE_ARMOR    = create("chainmail_horse_armor")
+	@JvmStatic val CHAINMAIL_NAUTILUS_ARMOR = create("chainmail_nautilus_armor")
+	@JvmStatic val CHAINMAIL_WOLF_ARMOR     = create("chainmail_wolf_armor")
 	//@formatter:on
 }

@@ -98,6 +98,9 @@ class ModelProvider(output: FabricPackOutput) : FabricModelProvider(output) {
 		itemModelGenerators.generateFlatItem(Items.GOLD_WOLF_ARMOR,         ModelTemplates.FLAT_ITEM)
 		itemModelGenerators.generateFlatItem(Items.DIAMOND_WOLF_ARMOR,      ModelTemplates.FLAT_ITEM)
 		itemModelGenerators.generateFlatItem(Items.NETHERITE_WOLF_ARMOR,    ModelTemplates.FLAT_ITEM)
+		itemModelGenerators.generateFlatItem(Items.CHAINMAIL_HORSE_ARMOR,   ModelTemplates.FLAT_ITEM)
+		itemModelGenerators.generateFlatItem(Items.CHAINMAIL_NAUTILUS_ARMOR, ModelTemplates.FLAT_ITEM)
+		itemModelGenerators.generateFlatItem(Items.CHAINMAIL_WOLF_ARMOR,    ModelTemplates.FLAT_ITEM)
 		//@formatter:on
 	}
 }

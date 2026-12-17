@@ -298,6 +298,20 @@ class CraftingRecipeProvider(
 			boots = MyItems.GLASS_BOOTS
 		)
 		
+		// Chainmail for the player (vanilla items) and for horses, nautiluses and wolves, all from iron chains.
+		// All seven save as more-tools:chainmail_* (datagen keeps the mod namespace even for vanilla results),
+		// so nothing collides with vanilla data.
+		allCraftingRecipe(
+			Items.IRON_CHAIN, output,
+			helmet = Items.CHAINMAIL_HELMET,
+			chestplate = Items.CHAINMAIL_CHESTPLATE,
+			leggings = Items.CHAINMAIL_LEGGINGS,
+			boots = Items.CHAINMAIL_BOOTS,
+			horse = MyItems.CHAINMAIL_HORSE_ARMOR,
+			nautilus = MyItems.CHAINMAIL_NAUTILUS_ARMOR,
+			wolf = MyItems.CHAINMAIL_WOLF_ARMOR
+		)
+		
 		// Same shape as the vanilla spears ("  X", " S ", "S  "), with a cactus as the head.
 		craftingRecipe(RecipeCategory.COMBAT, Items.CACTUS, MyItems.CACTUS_SPEAR, listOf("  X", " S ", "S  "), output)
 		

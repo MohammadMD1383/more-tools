@@ -97,6 +97,9 @@ class EnglishLanguageProvider(packOutput: FabricPackOutput, registryLookup: Comp
 		translationBuilder.add(Items.GOLD_WOLF_ARMOR,         "Gold Wolf Armor")
 		translationBuilder.add(Items.DIAMOND_WOLF_ARMOR,      "Diamond Wolf Armor")
 		translationBuilder.add(Items.NETHERITE_WOLF_ARMOR,    "Netherite Wolf Armor")
+		translationBuilder.add(Items.CHAINMAIL_HORSE_ARMOR,    "Chainmail Horse Armor")
+		translationBuilder.add(Items.CHAINMAIL_NAUTILUS_ARMOR, "Chainmail Nautilus Armor")
+		translationBuilder.add(Items.CHAINMAIL_WOLF_ARMOR,     "Chainmail Wolf Armor")
 		//@formatter:on
 	}
 }

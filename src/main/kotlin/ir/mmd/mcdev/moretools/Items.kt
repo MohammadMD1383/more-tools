@@ -114,5 +114,8 @@ object Items {
 	@JvmStatic val GOLD_WOLF_ARMOR         = register(ItemIds.GOLD_WOLF_ARMOR,         Properties().wolfArmor    (ArmorMaterials.GOLD))
 	@JvmStatic val DIAMOND_WOLF_ARMOR      = register(ItemIds.DIAMOND_WOLF_ARMOR,      Properties().wolfArmor    (ArmorMaterials.DIAMOND))
 	@JvmStatic val NETHERITE_WOLF_ARMOR    = register(ItemIds.NETHERITE_WOLF_ARMOR,    Properties().wolfArmor    (ArmorMaterials.NETHERITE).fireResistant())
+	@JvmStatic val CHAINMAIL_HORSE_ARMOR    = register(ItemIds.CHAINMAIL_HORSE_ARMOR,    Properties().horseArmor   (MyArmorMaterials.CHAINMAIL))
+	@JvmStatic val CHAINMAIL_NAUTILUS_ARMOR = register(ItemIds.CHAINMAIL_NAUTILUS_ARMOR, Properties().nautilusArmor(MyArmorMaterials.CHAINMAIL))
+	@JvmStatic val CHAINMAIL_WOLF_ARMOR     = register(ItemIds.CHAINMAIL_WOLF_ARMOR,     Properties().wolfArmor    (MyArmorMaterials.CHAINMAIL))
 	//@formatter:on
 }

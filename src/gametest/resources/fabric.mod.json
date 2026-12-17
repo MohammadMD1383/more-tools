@@ -6,10 +6,12 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"ir.mmd.mcdev.moretools.test.CactusSpearGameTests"
+			"ir.mmd.mcdev.moretools.test.CactusSpearGameTests",
+			"ir.mmd.mcdev.moretools.test.ChainmailGameTests"
 		],
 		"fabric-client-gametest": [
-			"ir.mmd.mcdev.moretools.test.client.CactusSpearClientGameTest"
+			"ir.mmd.mcdev.moretools.test.client.CactusSpearClientGameTest",
+			"ir.mmd.mcdev.moretools.test.client.ChainmailMobArmorClientGameTest"
 		]
 	},
 	"depends": {

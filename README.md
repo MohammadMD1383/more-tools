@@ -1,6 +1,6 @@
 # More Tools
 
-Adds 75 items to Minecraft, built from materials the game already has: lapis lazuli, amethyst shards,
+Adds 79 items to Minecraft, built from materials the game already has: lapis lazuli, amethyst shards,
 emeralds, obsidian and quartz. Every tier has its own durability, mining speed, attack damage,
 protection, enchantability, movement speed and repair material, so none of these sets is a reskin of
 a vanilla one.
@@ -8,7 +8,8 @@ a vanilla one.
 Five complete tiers of 13 items each — sword, spear, pickaxe, axe, shovel, hoe, helmet, chestplate,
 leggings, boots, horse armor, wolf armor and nautilus armor. On top of those there are six extra wolf
 armors for materials vanilla never gave you (leather, copper, iron, gold, diamond, and netherite via a
-smithing upgrade) and a four-piece glass armor set.
+smithing upgrade), a four-piece glass armor set, a single-use cactus spear, and chainmail horse, nautilus
+and wolf armor.
 
 Several items do things vanilla has no equivalent for:
 
@@ -332,6 +333,9 @@ the head (cactus top-right, two sticks diagonally).
   fire-resistant), so dog armor can progress alongside your own gear. Leather through diamond craft
   directly; netherite upgrades from diamond wolf armor at the smithing table (needs a netherite
   upgrade template and a netherite ingot).
+- **Chainmail horse, nautilus and wolf armor**: vanilla chainmail protection (4 body armor points) with
+  the vanilla chainmail look. The gaps between the chain links are transparent, like vanilla chainmail, so
+  the mob's coat or shell shows through. All three are crafted from iron chains (see section 5).
 
 ---
 
@@ -341,7 +345,12 @@ the head (cactus top-right, two sticks diagonally).
   them; learning one recipe unlocks when you pick up the material): **lapis lazuli → lapis set**;
   amethyst shard → amethyst set; emerald → emerald set; **obsidian** → obsidian set; quartz → quartz
   set. **Glass blocks → glass set.** The vanilla-material wolf armors use leather, copper ingot, iron
-  ingot, gold ingot and diamond. (74 shaped recipes, plus the netherite wolf armor smithing recipe.)
+  ingot, gold ingot and diamond. (82 shaped recipes, plus the netherite wolf armor smithing recipe.)
+- **Chainmail from iron chains**: the four vanilla chainmail pieces for the player (helmet, chestplate,
+  leggings, boots) had no crafting recipe in vanilla; they now craft from iron chains with the usual
+  armor layouts. The chainmail horse armor (`X X` / `XXX` / `X X`), nautilus armor (` XX` / ` XX` /
+  `XXX`) and wolf armor (`X  ` / `XXX` / `X X`) use the same layouts as the mod's other mount and pet
+  armor.
 - **Netherite wolf armor** is the one exception: upgrade a diamond wolf armor at the smithing table
   with a netherite upgrade template and a netherite ingot.
 - **Repair**: each tier repairs with its own material at an anvil — lapis lazuli, amethyst shard,
